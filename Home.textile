@@ -1,4 +1,4 @@
-Welcome to the PublicBigdataAnalysis wiki!
+This page is for R code submittion
 
 #encoded in UTF-8. 
 library(tidyverse)
@@ -63,7 +63,7 @@ dist0 <-left_join(dta1, dta2, by = c('region',"region1"), multiple='all') %>%
   group_by(region, region1, scname, sclat, sclon) %>%
   summarize(min_distance = min(dist(rbind(c(liblon, liblat), c(sclon, sclat)))))
 
-# region 별로 평균 거리 계산
+
 dist1 <- dist0 %>%
   group_by(region1) %>% 
   summarize(avg_distance = mean(min_distance[min_distance<50], na.rm=T))
